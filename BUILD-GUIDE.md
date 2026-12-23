@@ -497,7 +497,7 @@ The device then has about 45 entities, among them `assist_satellite.vaca_ha0000x
 | `select.…_assistant` | Home Assistant Cloud | the pipeline with STT and TTS |
 | `select.…_wake_word_engine` | **microwakeword** | openwakeword overloads this CPU, see step 18 |
 | `select.…_wake_word` | Okay Computer | a custom model, below; set it again after changing engine; the list differs per engine. Not a "Hey …" word: the dog's name sounds like "hey" |
-| `number.…_wake_word_threshold` | 6 | the default (score 0.60). 5 was used for the first days but woke on random kitchen speech |
+| `number.…_wake_word_threshold` | 9 | score 0.90. The default 6 woke on ordinary talk; see "Threshold 9" below |
 | `switch.…_continue_conversation` | off | even off, VACA listens again after any reply ending in "?"; the agent prompt in `ha/music_tool.py` keeps replies from ending in one |
 | `select.…_wake_word_sound` | Home Assistant | without a chime there is no sign it is listening |
 | `number.…_mic_gain` | 5 | restart the app after changing this, see step 18 |
@@ -528,6 +528,16 @@ Assistant, restart VACA (`am force-stop com.msp1974.vacompanion`, then `monkey -
 com.msp1974.vacompanion -c android.intent.category.LAUNCHER 1`), then select it. Speaker test
 at threshold 6: 4 of 5 "Okay Computer" woke it (0.64, 0.76, 0.81, 0.91), and 1 of 3
 "Okay Nabu" still woke it as "Okay Computer" (0.89). To go back, select "Okay Nabu".
+
+**Threshold 9 (2026-12-23, an hour later).** At 6, "Okay Computer" woke on "I said work it
+around your birthday" (logged 0.64). The score in VACA's audio log is the value at the moment
+it crossed the threshold, not the peak: at threshold 4 the same speaker test logged 0.50 and
+0.57, at 6 mostly 0.61 to 0.64, at 9 0.95 to 0.98. So the low scores never meant the real
+word was weak. Played through the display's speaker, "Okay Computer" woke it 4 of 4 times at
+threshold 8 and 4 of 4 at 9; ESPHome ships this model with a 0.97 cutoff. Speech played the
+same way ("work it around your birthday", "okay, come on", "put the computer away") did not
+wake it even at threshold 4, so the false wake could not be replayed. If it starts missing
+real wake words from across the room, try 8.
 
 **10d. View Assist display options** (the "Kitchen display" entry > Configure > Dashboard options):
 
@@ -1408,7 +1418,7 @@ the page). It worked, but a dark clock was preferred to a dead screen.
 | VACA brightness entities do nothing | App may not write system settings | `appops set … WRITE_SETTINGS allow` | Backlight sysfs value did not move; `appops get` showed a reject |
 | Display went to Home, not the tab it was on, after a camera takeover, the saver or a voice answer | Return points came from View Assist's `current_path`, which only follows `view_assist.navigate` and never sees a tab opened by touch; and View Assist closes its answer views to Home | Read `sensor.vaca_…_current_path` instead, return with `revert_timeout: 0`, and `ha/tab_return.py` for answer views | History of both sensors side by side: Music by touch at 00:16, takeover at 00:19, Home at 00:20 |
 | Wake word fired on random speech | Threshold 5 (below the default) | Threshold 6 | Pipeline debug runs: 5 of 7 in a day ended `stt-no-text-recognized` |
-| Still about four false wakes a day at threshold 6, and "Okay Nabu" often missed; it answered "Shush" and "Stop listening" | "Okay Nabu" scores on this mic (real 0.69, false 0.61 to 0.71) overlap; and VACA reopens the mic after any reply ending in "?", which the agent did almost every time | Wake word "Okay Computer" (step 10c); agent prompt: no closing questions, reply "Okay." to overheard fragments | VACA audio log scores; pipeline debug `continue_conversation: true` on each follow-up; `ha/ask.py` now flags replies that reopen the mic |
+| Still about four false wakes a day at threshold 6, and "Okay Nabu" often missed; it answered "Shush" and "Stop listening" | "Okay Nabu" scores on this mic (real 0.69, false 0.61 to 0.71) overlap; and VACA reopens the mic after any reply ending in "?", which the agent did almost every time | Wake word "Okay Computer" at threshold 9 (step 10c); agent prompt: no closing questions, reply "Okay." to overheard fragments | VACA audio log scores; pipeline debug `continue_conversation: true` on each follow-up; `ha/ask.py` now flags replies that reopen the mic |
 | Screen hopped between cameras as one person walked up | Each camera's detection restarted the takeover on its own view | Only the doorbell takes the screen from another camera; 120 s cooldown for the others | Automation logbook: 86 triggers, 28 episodes in a day |
 | Saver went home 20 s after a camera takeover handed back | The takeover navigates with the normal view timeout | Saver re-sends its navigation with `revert_timeout: 0` | `current_path` history |
 | Screen flipped to portrait | The orientation had been forced by the earlier kiosk app | VACA orientation = landscape | Screenshot was 600x1024 |

@@ -166,7 +166,7 @@ refresh it if the Overview's quick actions or roof themes change.
 - **Camera entities**: the four "Medium resolution channel" UniFi Protect cameras enabled,
   because the display decodes at most 1920x1088 H.264.
 - **VACA device settings**: wake engine microwakeword, wake word "Okay Computer" (custom files in
-  `/config/vaca/custom/microwakeword/`, see BUILD-GUIDE step 10c), threshold 6, mic gain 5, wake sound "Home Assistant", assistant "Home Assistant Cloud", landscape,
+  `/config/vaca/custom/microwakeword/`, see BUILD-GUIDE step 10c), threshold 9 (6 woke on ordinary talk), mic gain 5, wake sound "Home Assistant", assistant "Home Assistant Cloud", landscape,
   motion detection "motion" at sensitivity 20.
 
 ## What was done on the network (UniFi)
