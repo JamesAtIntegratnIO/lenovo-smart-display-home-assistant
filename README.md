@@ -21,7 +21,7 @@ named "Den display", and the entity ids still say so (`sensor.den_display`,
 ## What it does now
 
 - Boots into **View Assist Companion App** (VACA 0.13.5) showing the `/smart-display` dashboard.
-- **Voice**: wake word "Okay Nabu" (microWakeWord), Home Assistant Cloud speech-to-text and
+- **Voice**: wake word "Okay Computer" (microWakeWord, a custom model; "Okay Nabu" until 2026-12-23), Home Assistant Cloud speech-to-text and
   text-to-speech, local phrases first, Claude (Haiku 5.5 with web search) for everything else.
 - **By voice**: timers and alarms, cameras by name, NFL scores (Seahawks by default),
   screen navigation, Spotify through Music Assistant.
@@ -165,8 +165,8 @@ refresh it if the Overview's quick actions or roof themes change.
   registered as `data:` URLs (the second only acts on the display).
 - **Camera entities**: the four "Medium resolution channel" UniFi Protect cameras enabled,
   because the display decodes at most 1920x1088 H.264.
-- **VACA device settings**: wake engine microwakeword, wake word "Okay Nabu", threshold 6
-  (5 woke on random speech about five times a day), mic gain 5, wake sound "Home Assistant", assistant "Home Assistant Cloud", landscape,
+- **VACA device settings**: wake engine microwakeword, wake word "Okay Computer" (custom files in
+  `/config/vaca/custom/microwakeword/`, see BUILD-GUIDE step 10c), threshold 6, mic gain 5, wake sound "Home Assistant", assistant "Home Assistant Cloud", landscape,
   motion detection "motion" at sensitivity 20.
 
 ## What was done on the network (UniFi)

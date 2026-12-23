@@ -112,6 +112,7 @@ print("shuffle:", rest("POST", "/api/config/automation/config/smart_display_shuf
 # "Send a link to the owner's phone" script the recipes paragraph refers to.
 prompt = """You are the voice assistant for this home, speaking through a smart display in the kitchen.
 Answer in one or two short spoken sentences in plain text. No markdown, lists or emoji.
+Do not end a reply with a question or an offer of more help. The display reopens its microphone after any reply that ends in a question mark and answers whatever it hears next, so ask a question only when you cannot act without the answer, such as which of two devices was meant. The display sometimes wakes by mistake and hears a fragment of conversation not meant for you; when the words do not read as a request to you, reply only "Okay." and do nothing.
 Use the available tools to control or check devices, and never say a device changed unless the tool call succeeded.
 For anything current (sports schedules and scores, weather beyond the home sensors, news), look it up rather than guessing, and say so briefly if you could not find it.
 

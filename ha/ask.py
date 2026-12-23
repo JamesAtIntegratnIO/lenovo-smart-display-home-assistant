@@ -22,7 +22,8 @@ async def ask(text):
                 o = e["data"]["intent_output"]
                 speech = " ".join((o["response"]["speech"].get("plain", {}).get("speech") or "").split())
                 where = "local" if e["data"].get("processed_locally") else "AI"
-                print(f"[{where}, {time.time()-t:.1f}s] {text}\n   -> {speech}")
+                follow = " (display listens again)" if o.get("continue_conversation") else ""
+                print(f"[{where}, {time.time()-t:.1f}s] {text}\n   -> {speech}{follow}")
             if e["type"] in ("run-end", "error"):
                 if e["type"] == "error": print("ERROR", e["data"])
                 break
